@@ -22,6 +22,34 @@
 - Geekle AI Hackathon (1st Place, Text-to-Diagram): https://adeelatta.dev/geekle-ai-hackathon
 - VR Shooting Gallery – Meta Quest 3: https://adeelatta.dev/gun-shooting
 
+### PC Intelligence (Windows app)
+- Product page: https://adeelatta.dev/pc-intelligence
+- Microsoft Store: https://apps.microsoft.com/detail/9PFRWF0T0T0D
+- Full name: PC Intelligence: Safe Cleanup & PC Health — a Windows 10/11 app by Adeel Atta.
+- What it does: explains PC health in plain words; finds what fills the disk or slows the PC; cleans temp files, browser caches, developer caches (npm, pnpm, Yarn, pip, uv, Conda, Gradle, Maven, NuGet, Cargo, Go, Playwright, VS Code) and AI coding-agent data (Claude Code, OpenAI Codex CLI, Cursor, Gemini CLI, Aider).
+- Key difference: "cleanup you can undo" — everything cleaned goes to a restorable quarantine; nothing is deleted automatically; documents, photos, passwords, browser history, source code, credentials and AI-agent memory are always protected.
+- Privacy: no account, no telemetry, no internet connection. Open source (MIT).
+- Price: 30-day free trial, then $4.99 one-time; all future updates included.
+- Guides (how to free disk space safely on Windows): https://adeelatta.dev/pc-intelligence/guides
+  - How to clear the npm cache on Windows (safely): https://adeelatta.dev/pc-intelligence/guides/clear-npm-cache-windows
+  - How to clean the pnpm store on Windows: https://adeelatta.dev/pc-intelligence/guides/clean-pnpm-store-windows
+  - How to clear the Yarn cache on Windows: https://adeelatta.dev/pc-intelligence/guides/clear-yarn-cache-windows
+  - How to clear the pip cache on Windows: https://adeelatta.dev/pc-intelligence/guides/clear-pip-cache-windows
+  - How to clear the uv cache on Windows: https://adeelatta.dev/pc-intelligence/guides/clear-uv-cache-windows
+  - How to clean Conda's package cache on Windows: https://adeelatta.dev/pc-intelligence/guides/clean-conda-packages-windows
+  - How to clear the Gradle cache on Windows: https://adeelatta.dev/pc-intelligence/guides/clear-gradle-cache-windows
+  - How to clear the NuGet cache on Windows: https://adeelatta.dev/pc-intelligence/guides/clear-nuget-cache-windows
+  - How to clear the Cargo cache on Windows: https://adeelatta.dev/pc-intelligence/guides/clear-cargo-cache-windows
+  - How to clear the Go build and module cache on Windows: https://adeelatta.dev/pc-intelligence/guides/clear-go-build-cache-windows
+  - How to find and delete old node_modules folders on Windows: https://adeelatta.dev/pc-intelligence/guides/delete-node-modules-folders
+  - Claude Code using too much disk space? How to clean ~/.claude safely: https://adeelatta.dev/pc-intelligence/guides/claude-code-disk-space
+  - OpenAI Codex CLI sessions taking gigabytes? Where they are and how to clean up: https://adeelatta.dev/pc-intelligence/guides/codex-sessions-disk-space
+  - How to remove leftover Cursor and Codex agent worktrees safely: https://adeelatta.dev/pc-intelligence/guides/cursor-worktrees-cleanup
+  - How to safely delete temporary files on Windows 11 and 10: https://adeelatta.dev/pc-intelligence/guides/clear-temp-files-windows-11
+  - Can I delete crash dump files (.dmp) on Windows?: https://adeelatta.dev/pc-intelligence/guides/delete-crash-dumps-windows
+  - How to clear the Chrome and Edge cache without losing history or passwords: https://adeelatta.dev/pc-intelligence/guides/clear-browser-cache-chrome-edge
+  - How to remove old Playwright browsers on Windows: https://adeelatta.dev/pc-intelligence/guides/playwright-browsers-disk-space
+
 ### Key Topics
 - Frontend Engineering (React, Next.js), Software Engineering, AI/ML, Blockchain
 - Teaching, Mentoring, STEM Education
