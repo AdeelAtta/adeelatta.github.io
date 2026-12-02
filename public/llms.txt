@@ -28,8 +28,10 @@
 - Full name: PC Intelligence: Safe Cleanup & PC Health — a Windows 10/11 app by Adeel Atta.
 - What it does: explains PC health in plain words; finds what fills the disk or slows the PC; cleans temp files, browser caches, developer caches (npm, pnpm, Yarn, pip, uv, Conda, Gradle, Maven, NuGet, Cargo, Go, Playwright, VS Code) and AI coding-agent data (Claude Code, OpenAI Codex CLI, Cursor, Gemini CLI, Aider).
 - Key difference: "cleanup you can undo" — everything cleaned goes to a restorable quarantine; nothing is deleted automatically; documents, photos, passwords, browser history, source code, credentials and AI-agent memory are always protected.
-- Privacy: no account, no telemetry, no internet connection. Open source (MIT).
+- Privacy: no account, no telemetry, no internet connection; everything stays on the PC.
 - Price: 30-day free trial, then $4.99 one-time; all future updates included.
+- For developers (npm, Cargo, Gradle, Docker, WSL, Claude Code, Codex, Cursor): https://adeelatta.dev/pc-intelligence/developers
+- Also: health score with evidence, hardware inventory with battery wear, performance history and Quiet mode, storage analysis with duplicate finder, startup programs, installed apps, low-disk alerts.
 - Guides (how to free disk space safely on Windows): https://adeelatta.dev/pc-intelligence/guides
   - How to clear the npm cache on Windows (safely): https://adeelatta.dev/pc-intelligence/guides/clear-npm-cache-windows
   - How to clean the pnpm store on Windows: https://adeelatta.dev/pc-intelligence/guides/clean-pnpm-store-windows

@@ -5,6 +5,7 @@ import { Faq, JsonLd, StoreButton } from "./ui"
 import { ProductTour } from "./tour"
 import { HeroScene } from "./hero-scene"
 import { PageMotion } from "./motion"
+import { EverythingGrid } from "./everything"
 
 const TITLE = "PC Intelligence – Safe PC Cleaner for Windows 11 & 10 | Cleanup You Can Undo"
 const DESC =
@@ -120,6 +121,13 @@ export default function PcIntelligencePage() {
         <div className="mt-14"><ProductTour /></div>
       </section>
 
+      {/* ── Everything else ── */}
+      <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-36">
+        <h2 data-words className="title max-w-4xl text-[44px] md:text-[72px]">Not just a cleaner</h2>
+        <p data-reveal className="lede mt-5 max-w-2xl">Everything about your PC, explained in plain words — in the same app. (Figures in these previews are examples.)</p>
+        <div className="mt-12"><EverythingGrid /></div>
+      </section>
+
       {/* ── Why ── */}
       <section className="mx-auto max-w-6xl px-6 pt-36">
         <h2 data-words className="title text-center text-[44px] md:text-[72px]">Why PC Intelligence?</h2>
@@ -172,7 +180,7 @@ export default function PcIntelligencePage() {
 
         <div className="mt-28 grid gap-10 border-t border-[var(--line)] pt-12 md:grid-cols-3">
           {[
-            ["Private", "No account, no telemetry, no internet connection. Open source."],
+            ["Private", "No account, no telemetry, no internet connection. Everything stays on your PC."],
             ["Safe", "A restorable quarantine, and every item re-checked right before it moves."],
             ["Fair", `${PRICE} once after a 30-day free trial. All future updates included.`],
           ].map(([h, p]) => (

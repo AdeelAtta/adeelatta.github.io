@@ -51,7 +51,11 @@ export const FEATURES: { title: string; text: string }[] = [
   { title: "Storage analysis", text: "See which folders fill your drive, and find duplicate files with an exact content check." },
   { title: "Performance and Quiet mode", text: "Processor, memory and disk use over time, what is running right now, and one-click Quiet mode." },
   { title: "Developer and AI-agent cleanup", text: "npm, pnpm, Cargo, Gradle, Docker, WSL, Claude Code, Codex and Cursor — caches, old sessions and leftover worktrees." },
-  { title: "Private by design", text: "No account, no internet connection, no telemetry. Open source." },
+  { title: "Diagnostics and health score", text: "Disk health, battery wear, memory pressure, temperatures and Windows events, with the evidence behind every finding." },
+  { title: "Hardware inventory", text: "Processor, graphics, memory, motherboard, disks and battery capacity." },
+  { title: "Startup and applications", text: "What starts with Windows, and which installed apps are large or unused." },
+  { title: "Alerts", text: "Optional background monitoring warns when a drive is almost full." },
+  { title: "Private by design", text: "No account, no internet connection, no telemetry. Everything stays on your PC." },
 ]
 
 export type Guide = {

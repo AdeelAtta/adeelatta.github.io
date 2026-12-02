@@ -12,6 +12,7 @@ export default function PciLayout({ children }: { children: React.ReactNode }) {
             PC Intelligence
           </Link>
           <Link href="/pc-intelligence#tour" className="btn-ghost hidden !py-2 sm:inline-flex">Product</Link>
+          <Link href="/pc-intelligence/developers" className="btn-ghost hidden !py-2 lg:inline-flex">Developers</Link>
           <Link href="/pc-intelligence/guides" className="btn-ghost hidden !py-2 sm:inline-flex">Guides</Link>
           <Link href="/pc-intelligence#faq" className="btn-ghost hidden !py-2 md:inline-flex">FAQ</Link>
           <a href={STORE_URL} target="_blank" rel="noopener" className="btn-amber ml-1 !py-2">Try it free</a>

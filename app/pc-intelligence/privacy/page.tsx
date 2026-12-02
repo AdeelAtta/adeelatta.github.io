@@ -149,7 +149,7 @@ export default function PcIntelligencePrivacyPage() {
         </div>
 
         <p className="mt-12 pt-6 text-center text-sm text-[var(--clr-steel)]" style={{ borderTop: "1px solid var(--clr-hairline)" }}>
-          © 2026 Adeel Atta · PC Intelligence is open source (MIT License).
+          © 2026 Adeel Atta
         </p>
       </div>
     </div>

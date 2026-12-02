@@ -79,13 +79,16 @@ export function HeroScene() {
   return (
     <section ref={root} className="-mt-[60px] bg-[var(--stone)]">
       <div data-stage className="relative flex h-[100svh] min-h-[560px] flex-col items-center overflow-hidden px-6 pb-6 pt-[clamp(84px,13vh,128px)] text-center">
-        <p data-intro className="text-[14px] text-[var(--muted)]">PC Intelligence · safe cleanup & PC health for Windows 11 and 10</p>
+        <p data-intro className="text-[14px] text-[var(--muted)]">The safe PC cleaner and health check for Windows 11 and 10</p>
         <h1 data-split className="display mx-auto mt-3 max-w-5xl" style={{ fontSize: "clamp(40px, min(9vh, 8vw), 96px)" }}>
           Free up space.
           <br />
           Undo anytime.
         </h1>
-        <div data-intro className="mt-[clamp(14px,3vh,28px)] flex flex-wrap items-center justify-center gap-3">
+        <p data-intro className="lede mx-auto mt-[clamp(10px,2vh,18px)] max-w-xl !text-[var(--ink)]">
+          See how your PC is doing in plain words, and clean it safely — everything you clean can be restored.
+        </p>
+        <div data-intro className="mt-[clamp(12px,2.5vh,24px)] flex flex-wrap items-center justify-center gap-3">
           <a href={STORE_URL} target="_blank" rel="noopener" className="btn-amber">
             <svg aria-hidden viewBox="0 0 23 23" className="size-4"><path fill="#f25022" d="M1 1h10v10H1z" /><path fill="#7fba00" d="M12 1h10v10H12z" /><path fill="#00a4ef" d="M1 12h10v10H1z" /><path fill="#ffb900" d="M12 12h10v10H12z" /></svg>
             Try it free for 30 days
