@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react"
 
 const projects = [
+  { title: "PC Intelligence – Safe Cleanup & PC Health", desc: "Windows app in the Microsoft Store: frees disk space safely (everything restorable from a quarantine), explains PC health in plain words, and cleans developer and AI-agent caches. Tauri, Rust and React; works fully offline.", link: "/pc-intelligence" },
   { title: "Mentalyc Web App", desc: "Designed and implemented a modular design system for an AI mental health platform serving 30,000+ active subscribers.", link: "https://app.mentalyc.com" },
   { title: "Mentalyc Chrome Extension", desc: "Developed frontend design system with API and web integrations for auto notes transfer to different EHR systems.", link: "https://chromewebstore.google.com/detail/mentalyc/jhlkppjeaacmnbpdmlflkknfjfjkpfgj" },
   { title: "Ethical Wallet", desc: "Built a Chrome extension wallet enabling secure browser-based blockchain transactions.", link: "https://chromewebstore.google.com/detail/ethical-wallet/nfaepmamdapehcbedhejbjcpnlcldodi" },

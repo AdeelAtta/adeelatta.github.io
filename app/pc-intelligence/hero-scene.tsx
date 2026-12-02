@@ -121,7 +121,7 @@ export function HeroScene() {
               {it.mb ? (
                 <>{it.label} <span className="text-[var(--muted)]">· {fmt(it.mb)}</span></>
               ) : (
-                <>🔒 {it.label} <span className="opacity-70">· always protected</span></>
+                <>🔒 {it.label} <span className="hidden opacity-70 sm:inline">· always protected</span></>
               )}
             </div>
           ))}
