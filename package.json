@@ -5,6 +5,7 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
+    "indexnow": "node scripts/indexnow.mjs",
     "start": "next start"
   },
   "dependencies": {
