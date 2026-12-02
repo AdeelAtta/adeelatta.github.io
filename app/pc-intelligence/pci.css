@@ -1,0 +1,83 @@
+/* PC Intelligence pages — tokens and signature (see DESIGN.md). */
+.pci {
+  --stone: #e7e3dd;
+  --paper: #f6f3ee;
+  --card: #ffffff;
+  --ink: #161614;
+  --graphite: #2b2b29;
+  --muted: #6f6a63;
+  --line: #ddd7ce;
+  --amber: #ffcf6e;
+  --honey: #f2a93b;
+  /* the site's own tokens, re-pointed so shared components stay light here */
+  --bg-primary: var(--paper);
+  --bg-card: var(--card);
+  --bg-hover: #efeae2;
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: #8f8a82;
+  --border: var(--line);
+  --accent: #b9731a;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  font-family: var(--font-sans, "Onest"), system-ui, sans-serif;
+  min-height: 100vh;
+}
+.pci ::selection { background: rgba(242, 169, 59, 0.3); }
+.pci :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+.pci .display { font-weight: 400; letter-spacing: -0.045em; line-height: 0.98; }
+.pci .title { font-weight: 400; letter-spacing: -0.04em; line-height: 1.02; }
+.pci .lede { font-size: 18px; line-height: 1.55; color: var(--muted); }
+
+.pci .btn-amber {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--amber); color: var(--ink);
+  border-radius: 999px; padding: 0.8rem 1.35rem; font-size: 15px; font-weight: 500;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.pci .btn-amber:hover { background: #ffc54f; transform: translateY(-1px); }
+.pci .btn-ghost { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 999px; padding: 0.8rem 1.2rem; font-size: 15px; color: var(--ink); }
+.pci .btn-ghost:hover { background: rgba(22, 22, 20, 0.06); }
+
+.pci .pill-nav {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border: 1px solid rgba(22, 22, 20, 0.06);
+  box-shadow: 0 6px 24px rgba(22, 22, 20, 0.06);
+}
+
+.pci .chip {
+  background: var(--card); color: var(--ink);
+  border-radius: 14px; padding: 0.65rem 0.9rem;
+  box-shadow: 0 10px 30px rgba(22, 22, 20, 0.08), 0 1px 2px rgba(22, 22, 20, 0.06);
+  font-size: 13.5px; line-height: 1.3; white-space: nowrap;
+}
+.pci .card { background: var(--card); border-radius: 20px; border: 1px solid var(--line); }
+.pci .panel-dark { background: var(--graphite); color: #f3efe8; border-radius: 28px; }
+
+/* Signature: the quarantine orb */
+.pci .orb {
+  width: min(360px, 70vw); aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85) 0 6%, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 60% 65%, #c97a12 0%, rgba(201, 122, 18, 0) 55%),
+    radial-gradient(circle at 50% 50%, #ffd88a 0%, var(--honey) 55%, #d98614 100%);
+  box-shadow: 0 40px 120px rgba(242, 169, 59, 0.55), inset -18px -26px 60px rgba(150, 80, 0, 0.35), inset 14px 18px 40px rgba(255, 240, 200, 0.6);
+  animation: pci-breathe 7s ease-in-out infinite;
+}
+.pci .float-a { animation: pci-float 9s ease-in-out infinite; }
+.pci .float-b { animation: pci-float 11s ease-in-out -3s infinite; }
+.pci .float-c { animation: pci-float 10s ease-in-out -6s infinite; }
+@keyframes pci-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+@keyframes pci-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pci .orb, .pci .float-a, .pci .float-b, .pci .float-c { animation: none; }
+  .pci .btn-amber:hover { transform: none; }
+}
+
+.pci details > summary::-webkit-details-marker { display: none; }
+.pci details[open] .faq-plus { transform: rotate(45deg); }
+.pci .faq-plus { transition: transform 0.2s ease; }

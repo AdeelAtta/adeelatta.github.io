@@ -45,7 +45,7 @@ export default function GuidesPage() {
         }}
       />
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "PC Intelligence", href: "/pc-intelligence" }, { name: "Guides" }]} />
-      <h1 className="mt-8 font-sans text-[36px] font-semibold leading-tight text-text-primary md:text-[44px]">Free up disk space on Windows — safely</h1>
+      <h1 className="mt-8 font-sans text-[36px] title text-text-primary md:text-[44px]">Free up disk space on Windows — safely</h1>
       <p className="mt-4 text-[17px] leading-relaxed text-text-secondary">
         Each guide answers one question: where the files are, whether they are safe to delete, the exact command or setting, and what is never touched.
         The folders and safety verdicts are the same ones PC Intelligence uses.
@@ -54,7 +54,7 @@ export default function GuidesPage() {
         const list = GUIDES.filter((g) => grp.tools.includes(g.tool))
         return list.length === 0 ? null : (
           <section key={grp.name} className="mt-10">
-            <h2 className="font-sans text-[22px] font-semibold text-text-primary">{grp.name}</h2>
+            <h2 className="text-[26px] title text-text-primary">{grp.name}</h2>
             <ul className="mt-3 space-y-3">
               {list.map((g) => (
                 <li key={g.slug}>

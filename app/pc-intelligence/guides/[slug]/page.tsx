@@ -65,30 +65,30 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "PC Intelligence", href: "/pc-intelligence" }, { name: "Guides", href: "/pc-intelligence/guides" }, { name: g.tool }]} />
 
       <article className="mt-8">
-        <h1 className="font-sans text-[32px] font-semibold leading-tight text-text-primary md:text-[40px]">{g.title}</h1>
+        <h1 className="font-sans text-[32px] title text-text-primary md:text-[40px]">{g.title}</h1>
         <p className="mt-2 font-sans text-[13px] text-text-muted">By Adeel Atta · Updated {UPDATED} · Windows 11 and 10</p>
 
         <section aria-label="Short answer" className="mt-6 rounded-xl border border-border bg-bg-card p-5">
-          <h2 className="font-sans text-[14px] font-semibold uppercase tracking-wider text-accent">Short answer</h2>
+          <h2 className="text-[13px] text-text-secondary">Short answer</h2>
           <p className="mt-2 text-[17px] leading-relaxed text-text-primary"><Rich text={g.answer} /></p>
         </section>
 
         <section className="mt-10">
-          <h2 className="font-sans text-[24px] font-semibold text-text-primary">Where are the files?</h2>
+          <h2 className="text-[28px] title text-text-primary">Where are the files?</h2>
           <ul className="mt-3 list-disc space-y-1 pl-6 text-[16px] text-text-secondary">
             {g.where.map((w) => <li key={w}><Code>{w}</Code></li>)}
           </ul>
         </section>
 
         <section className="mt-10">
-          <h2 className="font-sans text-[24px] font-semibold text-text-primary">Is it safe to delete?</h2>
+          <h2 className="text-[28px] title text-text-primary">Is it safe to delete?</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-text-secondary">
             <strong className="text-text-primary">{g.safe}.</strong> <Rich text={g.why} />
           </p>
         </section>
 
         <section className="mt-10">
-          <h2 className="font-sans text-[24px] font-semibold text-text-primary">How to do it</h2>
+          <h2 className="text-[28px] title text-text-primary">How to do it</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-6 text-[16px] leading-relaxed text-text-secondary">
             {g.steps.map((s) => <li key={s}><Rich text={s} /></li>)}
           </ol>
@@ -98,7 +98,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </section>
 
         <section className="mt-10 rounded-xl border border-border p-5">
-          <h2 className="font-sans text-[20px] font-semibold text-text-primary">With PC Intelligence</h2>
+          <h2 className="text-[24px] title text-text-primary">With PC Intelligence</h2>
           <p className="mt-2 text-[16px] leading-relaxed text-text-secondary">{g.inApp} Every cleanup is restorable from the quarantine.</p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <StoreButton label="Try PC Intelligence free" />
@@ -107,13 +107,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </section>
 
         <section className="mt-10">
-          <h2 className="font-sans text-[24px] font-semibold text-text-primary">Questions</h2>
+          <h2 className="text-[28px] title text-text-primary">Questions</h2>
           <div className="mt-4"><Faq faqs={g.faqs} /></div>
         </section>
 
         {related.length > 0 && (
           <section className="mt-10">
-            <h2 className="font-sans text-[20px] font-semibold text-text-primary">Related guides</h2>
+            <h2 className="text-[24px] title text-text-primary">Related guides</h2>
             <ul className="mt-3 space-y-1">
               {related.map((r) => (
                 <li key={r.slug}><Link href={`/pc-intelligence/guides/${r.slug}`} className="text-[15px] text-text-primary underline underline-offset-2">{r.title}</Link></li>

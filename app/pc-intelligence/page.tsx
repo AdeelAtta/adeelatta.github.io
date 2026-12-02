@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { BASE, FAQS, FEATURES, GUIDES, PRICE, PRODUCT, SITE, STORE_ID, STORE_URL, UPDATED } from "./content"
-import { Breadcrumbs, Faq, JsonLd, StoreButton } from "./ui"
+import { Faq, JsonLd, StoreButton } from "./ui"
+import { ProductTour } from "./tour"
 
 const TITLE = "PC Intelligence – Safe PC Cleaner for Windows 11 & 10 | Cleanup You Can Undo"
 const DESC =
@@ -40,19 +41,21 @@ export const metadata: Metadata = {
     description: "Cleanup you can undo, for Windows 11 and 10.",
     images: [`${BASE}/screenshots/1-overview.png`],
   },
-  other: { "msapplication-TileColor": "#141515", "ms-store-app-id": STORE_ID },
+  other: { "ms-store-app-id": STORE_ID },
 }
 
-const SHOTS = [
-  { src: "1-overview.png", alt: "Overview: whether the PC needs attention, in plain words" },
-  { src: "2-cleanup.png", alt: "Cleanup: recommended items explained, everything goes to a restorable quarantine" },
-  { src: "3-ai-agents.png", alt: "AI Agents: what Claude Code, Codex and Cursor store and what is safe to clean" },
-  { src: "4-review.png", alt: "Review list: old agent sessions and worktrees offered only without uncommitted work" },
-]
+const SHOTS = ["1-overview.png", "2-cleanup.png", "3-ai-agents.png", "4-review.png"]
+
+const DEV_TOOLS = ["npm", "pnpm", "Yarn", "pip", "uv", "Conda", "Gradle", "Maven", "NuGet", "Cargo", "Go", "Playwright", "VS Code", "Docker", "WSL"]
+const AGENTS = ["Claude Code", "OpenAI Codex", "Cursor", "Gemini CLI", "Aider"]
+
+function Chip({ className = "", children }: { className?: string; children: React.ReactNode }) {
+  return <div className={`chip ${className}`}>{children}</div>
+}
 
 export default function PcIntelligencePage() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+    <main>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -73,7 +76,7 @@ export default function PcIntelligencePage() {
               dateModified: UPDATED,
               description: DESC,
               featureList: FEATURES.map((f) => `${f.title}: ${f.text}`),
-              screenshot: SHOTS.map((s) => `${BASE}/screenshots/${s.src}`),
+              screenshot: SHOTS.map((s) => `${BASE}/screenshots/${s}`),
               offers: { "@type": "Offer", price: "4.99", priceCurrency: "USD", availability: "https://schema.org/InStock", url: STORE_URL, description: "One-time purchase after a 30-day free trial; all future updates included." },
               author: { "@type": "Person", "@id": `${SITE}#person`, name: "Adeel Atta", url: SITE },
               publisher: { "@id": `${SITE}#person` },
@@ -90,102 +93,183 @@ export default function PcIntelligencePage() {
         }}
       />
 
-      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "PC Intelligence" }]} />
-
-      <section className="mt-8">
-        <p className="font-sans text-[13px] font-semibold uppercase tracking-wider text-accent">Windows 11 & 10 · Microsoft Store</p>
-        <h1 className="mt-3 font-sans text-[38px] font-semibold leading-tight tracking-tight text-text-primary md:text-[52px]">
-          Free up space on your PC safely — <span className="text-accent">cleanup you can undo</span>
+      {/* ── Hero: the quarantine orb ── */}
+      <section className="-mt-[60px] overflow-hidden bg-[var(--stone)] px-6 pb-28 pt-40 text-center md:pt-44">
+        <p className="text-[14px] text-[var(--muted)]">PC Intelligence · safe cleanup & PC health for Windows 11 and 10</p>
+        <h1 className="display mx-auto mt-5 max-w-5xl text-[44px] sm:text-[80px] lg:text-[104px]">
+          Free up space.
+          <br />
+          Undo anytime.
         </h1>
-        <p className="mt-5 max-w-3xl text-[18px] leading-relaxed text-text-secondary">
-          <strong className="text-text-primary">PC Intelligence</strong> is a Windows app that explains how your PC is doing in plain words, shows what fills
-          your disk or slows it down, and cleans safely: every item is explained, your documents, photos and passwords are never offered, and everything it
-          cleans goes to a quarantine first so you can restore it with one click.
+        <p className="lede mx-auto mt-7 max-w-xl !text-[19px] !text-[var(--ink)]">
+          Every item explained, your files protected, and everything you clean kept in a quarantine you can restore from with one click.
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-4">
-          <StoreButton />
-          <span className="font-sans text-[14px] text-text-secondary">
-            Free for 30 days, then {PRICE} once — no subscription, all future updates included.
-          </span>
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <StoreButton label="Try it free for 30 days" />
+          <Link href="#tour" className="btn-ghost">See how it works</Link>
+        </div>
+        <p className="mt-4 text-[13px] text-[var(--muted)]">Then {PRICE} once · no subscription · all future updates included</p>
+
+        <div className="relative mx-auto mt-20 flex max-w-4xl justify-center">
+          <div className="orb" aria-hidden />
+          <Chip className="float-a absolute left-0 top-6 hidden md:block">✓ 84 MB moved to quarantine</Chip>
+          <Chip className="float-b absolute right-0 top-16 hidden md:block">↺ Restored 12 items to where they were</Chip>
+          <Chip className="float-c absolute bottom-10 left-6 hidden md:block">Documents · always protected</Chip>
+          <Chip className="float-a absolute bottom-2 right-8 hidden md:block">npm cache · 1.2 GB · safe to clean</Chip>
+          <span className="sr-only">PC Intelligence keeps everything it cleans in a restorable quarantine.</span>
         </div>
       </section>
 
-      <section className="mt-12 grid gap-4 md:grid-cols-2" aria-label="Screenshots">
-        {SHOTS.map((s) => (
-          <figure key={s.src} className="overflow-hidden rounded-xl border border-border bg-bg-card">
-            <img src={`/pc-intelligence/screenshots/${s.src}`} alt={s.alt} width={1920} height={1080} loading="lazy" className="w-full" />
-            <figcaption className="px-4 py-2 font-sans text-[13px] text-text-secondary">{s.alt}</figcaption>
-          </figure>
-        ))}
+      {/* ── Statement ── */}
+      <section className="mx-auto max-w-6xl px-6 pt-28">
+        <h2 className="title max-w-4xl text-[40px] md:text-[60px]">See what fills your PC, understand it, and clean it without the fear of deleting the wrong thing.</h2>
       </section>
 
-      <section className="mt-16">
-        <h2 className="font-sans text-[28px] font-semibold text-text-primary">What PC Intelligence does</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="rounded-xl border border-border bg-bg-card p-5">
-              <h3 className="font-sans text-[16px] font-semibold text-text-primary">{f.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{f.text}</p>
+      {/* ── Product tour ── */}
+      <section id="tour" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-28">
+        <h2 className="title text-[44px] md:text-[72px]">Product tour</h2>
+        <div className="mt-14"><ProductTour /></div>
+      </section>
+
+      {/* ── Why ── */}
+      <section className="mx-auto max-w-6xl px-6 pt-36">
+        <h2 className="title text-center text-[44px] md:text-[72px]">Why PC Intelligence?</h2>
+
+        <div className="mt-20 grid items-center gap-12 md:grid-cols-2">
+          <div>
+            <h3 className="title text-[36px] md:text-[48px]">Undo anything</h3>
+            <p className="lede mt-5 max-w-md">
+              Other cleaners delete. PC Intelligence moves what you clean into a quarantine on the same drive, re-checks every item right before it moves,
+              and lets you restore anything to its original place. Nothing is ever deleted automatically.
+            </p>
+          </div>
+          <div className="relative flex min-h-[260px] flex-col items-center justify-center gap-3">
+            <Chip className="float-a w-full max-w-sm">✓ Moved 6 items (84 MB) to quarantine</Chip>
+            <Chip className="float-b w-full max-w-sm translate-x-6">⏸ 1 skipped · file in use</Chip>
+            <Chip className="float-c w-full max-w-sm -translate-x-4">↺ Restore all · back where they were</Chip>
+          </div>
+        </div>
+
+        <div className="mt-28 grid items-center gap-12 md:grid-cols-2">
+          <div className="card order-2 p-6 md:order-1">
+            <p className="text-[13px] text-[var(--muted)]">Recommended · safe to clean</p>
+            <p className="mt-2 text-[18px]">Your temporary files</p>
+            <p className="mt-1 font-mono text-[13px] text-[var(--muted)]">%LOCALAPPDATA%\Temp · 42.9 MB</p>
+            <div className="my-4 h-px bg-[var(--line)]" />
+            <p className="text-[15px] leading-relaxed text-[var(--muted)]">Programs put short-lived working files here. Anything still in use is locked and skipped automatically.</p>
+          </div>
+          <div className="order-1 md:order-2">
+            <h3 className="title text-[36px] md:text-[48px]">Every item explained</h3>
+            <p className="lede mt-5 max-w-md">
+              What it is, where it lives, how big it is and why it is safe, before you decide. Your documents, photos, passwords, browser history and code are never offered.
+            </p>
+          </div>
+        </div>
+
+        <div className="panel-dark mt-28 grid items-center gap-12 p-8 md:grid-cols-2 md:p-14">
+          <div className="flex flex-wrap gap-2">
+            {[...AGENTS, ...DEV_TOOLS].map((t) => (
+              <span key={t} className="rounded-full bg-white/10 px-3 py-1.5 text-[13.5px] text-[#f3efe8]">{t}</span>
+            ))}
+          </div>
+          <div>
+            <h3 className="title text-[36px] text-white md:text-[48px]">Built for developers and AI agents</h3>
+            <p className="mt-5 max-w-md text-[18px] leading-relaxed text-[#c9c3b9]">
+              Reclaim gigabytes from package caches, old build folders, old Claude Code and Codex sessions and leftover Cursor worktrees. Memory, settings and
+              sign-in stay protected; a worktree is offered only when Git shows no unsaved work.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-28 grid gap-10 border-t border-[var(--line)] pt-12 md:grid-cols-3">
+          {[
+            ["Private", "No account, no telemetry, no internet connection. Open source."],
+            ["Safe", "A restorable quarantine, and every item re-checked right before it moves."],
+            ["Fair", `${PRICE} once after a 30-day free trial. All future updates included.`],
+          ].map(([h, p]) => (
+            <div key={h}>
+              <h3 className="title text-[30px]">{h}</h3>
+              <p className="mt-3 text-[16px] leading-relaxed text-[var(--muted)]">{p}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-16">
-        <h2 className="font-sans text-[28px] font-semibold text-text-primary">How safe cleanup works</h2>
-        <ol className="mt-5 list-decimal space-y-2 pl-6 text-[16px] leading-relaxed text-text-secondary">
-          <li><strong className="text-text-primary">Search changes nothing.</strong> PC Intelligence looks in known temporary, cache and download locations and explains every result.</li>
-          <li><strong className="text-text-primary">You choose.</strong> Safe items are recommended; your own files (old downloads, duplicates, agent sessions) are only offered for you to pick.</li>
-          <li><strong className="text-text-primary">Checked again, then moved.</strong> Right before moving, every item is re-checked; anything changed, in use or protected is skipped.</li>
-          <li><strong className="text-text-primary">Restore any time.</strong> Items wait in the quarantine; restore them, or delete them permanently to free the space. Nothing is deleted automatically.</li>
+      {/* ── How cleanup works (a real sequence) ── */}
+      <section className="mx-auto max-w-6xl px-6 pt-36">
+        <h2 className="title text-[44px] md:text-[64px]">How cleanup works</h2>
+        <ol className="mt-12 grid gap-8 md:grid-cols-4">
+          {[
+            ["Search", "Looks in known temporary, cache and download folders. Searching changes nothing."],
+            ["Choose", "Safe items are recommended. Your own files are only offered for you to pick."],
+            ["Move", "Each item is checked again, then moved to the quarantine. Anything in use is skipped."],
+            ["Restore or free", "Put anything back, or delete it permanently to free the space."],
+          ].map(([h, p], i) => (
+            <li key={h} className="border-t border-[var(--ink)] pt-4">
+              <p className="text-[13px] text-[var(--muted)]">Step {i + 1}</p>
+              <h3 className="mt-1 text-[22px] tracking-tight">{h}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{p}</p>
+            </li>
+          ))}
         </ol>
       </section>
 
-      <section className="mt-16">
-        <h2 className="font-sans text-[28px] font-semibold text-text-primary">PC Intelligence compared with Windows' built-in tools</h2>
-        <div className="mt-5 overflow-x-auto rounded-xl border border-border">
-          <table className="w-full min-w-[560px] font-sans text-[14px]">
-            <thead className="bg-bg-card text-left text-text-primary">
-              <tr><th className="p-3">Feature</th><th className="p-3">PC Intelligence</th><th className="p-3">Disk Cleanup / Storage Sense</th></tr>
+      {/* ── Compared ── */}
+      <section className="mx-auto max-w-6xl px-6 pt-36">
+        <h2 className="title text-[44px] md:text-[64px]">Compared with Windows' built-in tools</h2>
+        <div className="card mt-10 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-[15px]">
+            <thead className="text-left">
+              <tr className="border-b border-[var(--line)]"><th className="p-4 font-normal text-[var(--muted)]">What you get</th><th className="p-4 font-medium">PC Intelligence</th><th className="p-4 font-normal text-[var(--muted)]">Disk Cleanup / Storage Sense</th></tr>
             </thead>
-            <tbody className="text-text-secondary">
+            <tbody>
               {[
                 ["Undo a cleanup", "Yes — restorable quarantine", "No — deleted permanently"],
-                ["Explains every item", "Yes — what it is and why it is safe", "Short category descriptions"],
+                ["Explains every item", "What it is and why it is safe", "Short category descriptions"],
                 ["Browser caches (Chrome, Edge, Brave, Firefox)", "Yes", "Partly"],
                 ["Developer caches (npm, pnpm, Cargo, Gradle, NuGet…)", "Yes", "No"],
                 ["AI coding agents (Claude Code, Codex, Cursor)", "Yes", "No"],
                 ["PC health verdict and performance history", "Yes", "No"],
               ].map(([a, b, c]) => (
-                <tr key={a} className="border-t border-border"><td className="p-3 text-text-primary">{a}</td><td className="p-3">{b}</td><td className="p-3">{c}</td></tr>
+                <tr key={a} className="border-b border-[var(--line)] last:border-0"><td className="p-4">{a}</td><td className="p-4">{b}</td><td className="p-4 text-[var(--muted)]">{c}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
       </section>
 
-      <section className="mt-16">
-        <h2 className="font-sans text-[28px] font-semibold text-text-primary">Guides: free up space safely</h2>
-        <p className="mt-2 text-[16px] text-text-secondary">Step-by-step answers, with the exact folders and commands — whether or not you use PC Intelligence.</p>
-        <ul className="mt-5 grid gap-x-6 gap-y-2 md:grid-cols-2">
+      {/* ── Guides ── */}
+      <section className="mx-auto max-w-6xl px-6 pt-36">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="title text-[44px] md:text-[64px]">Guides</h2>
+          <Link href="/pc-intelligence/guides" className="btn-ghost">All guides →</Link>
+        </div>
+        <p className="lede mt-4 max-w-2xl">Free up space on Windows safely — the exact folders and commands, whether or not you use PC Intelligence.</p>
+        <ul className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {GUIDES.map((g) => (
-            <li key={g.slug}><Link href={`/pc-intelligence/guides/${g.slug}`} className="font-sans text-[15px] text-text-primary underline-offset-2 hover:underline">{g.title}</Link></li>
+            <li key={g.slug}>
+              <Link href={`/pc-intelligence/guides/${g.slug}`} className="card block h-full p-5 transition-shadow hover:shadow-[0_14px_40px_rgba(22,22,20,0.08)]">
+                <span className="text-[12.5px] text-[var(--muted)]">{g.tool}</span>
+                <span className="mt-1 block text-[16px] leading-snug">{g.title}</span>
+              </Link>
+            </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-16">
-        <h2 className="font-sans text-[28px] font-semibold text-text-primary">Frequently asked questions</h2>
-        <div className="mt-5"><Faq faqs={FAQS} /></div>
+      {/* ── FAQ ── */}
+      <section id="faq" className="mx-auto max-w-4xl scroll-mt-24 px-6 pt-36">
+        <h2 className="title text-[44px] md:text-[64px]">Frequently asked questions</h2>
+        <div className="mt-10"><Faq faqs={FAQS} /></div>
       </section>
 
-      <section className="mt-16 rounded-xl border border-border bg-bg-card p-8 text-center">
-        <h2 className="font-sans text-[26px] font-semibold text-text-primary">Try PC Intelligence free for 30 days</h2>
-        <p className="mt-2 text-[16px] text-text-secondary">Then {PRICE} once. No account, no telemetry, all future updates included.</p>
-        <div className="mt-5 flex justify-center"><StoreButton /></div>
-        <p className="mt-5 font-sans text-[13px] text-text-muted">
-          By <a href={SITE} className="underline">Adeel Atta</a> · <Link href="/pc-intelligence/privacy" className="underline">Privacy policy</Link> · Updated {UPDATED}
-        </p>
+      {/* ── CTA ── */}
+      <section className="mx-auto mt-36 max-w-6xl px-6">
+        <div className="rounded-[28px] bg-[var(--stone)] px-6 py-20 text-center">
+          <h2 className="display text-[48px] md:text-[80px]">Get your space back.</h2>
+          <p className="lede mx-auto mt-5 max-w-lg">Free for 30 days, then {PRICE} once. No account, no telemetry, all future updates included.</p>
+          <div className="mt-8 flex justify-center"><StoreButton label="Get it from the Microsoft Store" /></div>
+        </div>
       </section>
     </main>
   )
