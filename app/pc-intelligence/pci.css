@@ -81,3 +81,10 @@
 .pci details > summary::-webkit-details-marker { display: none; }
 .pci details[open] .faq-plus { transform: rotate(45deg); }
 .pci .faq-plus { transition: transform 0.2s ease; }
+
+/* Tool marquee */
+.pci .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.pci .marquee-track { display: flex; width: max-content; gap: 0.75rem; animation: pci-marquee 38s linear infinite; }
+.pci .marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes pci-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .pci .marquee-track { animation: none; flex-wrap: wrap; width: auto; } }

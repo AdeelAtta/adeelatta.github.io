@@ -3,6 +3,8 @@ import Link from "next/link"
 import { BASE, FAQS, FEATURES, GUIDES, PRICE, PRODUCT, SITE, STORE_ID, STORE_URL, UPDATED } from "./content"
 import { Faq, JsonLd, StoreButton } from "./ui"
 import { ProductTour } from "./tour"
+import { HeroScene } from "./hero-scene"
+import { PageMotion } from "./motion"
 
 const TITLE = "PC Intelligence – Safe PC Cleaner for Windows 11 & 10 | Cleanup You Can Undo"
 const DESC =
@@ -93,47 +95,34 @@ export default function PcIntelligencePage() {
         }}
       />
 
-      {/* ── Hero: the quarantine orb ── */}
-      <section className="-mt-[60px] overflow-hidden bg-[var(--stone)] px-6 pb-28 pt-40 text-center md:pt-44">
-        <p className="text-[14px] text-[var(--muted)]">PC Intelligence · safe cleanup & PC health for Windows 11 and 10</p>
-        <h1 className="display mx-auto mt-5 max-w-5xl text-[44px] sm:text-[80px] lg:text-[104px]">
-          Free up space.
-          <br />
-          Undo anytime.
-        </h1>
-        <p className="lede mx-auto mt-7 max-w-xl !text-[19px] !text-[var(--ink)]">
-          Every item explained, your files protected, and everything you clean kept in a quarantine you can restore from with one click.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <StoreButton label="Try it free for 30 days" />
-          <Link href="#tour" className="btn-ghost">See how it works</Link>
-        </div>
-        <p className="mt-4 text-[13px] text-[var(--muted)]">Then {PRICE} once · no subscription · all future updates included</p>
+      <PageMotion />
+      <HeroScene />
 
-        <div className="relative mx-auto mt-20 flex max-w-4xl justify-center">
-          <div className="orb" aria-hidden />
-          <Chip className="float-a absolute left-0 top-6 hidden md:block">✓ 84 MB moved to quarantine</Chip>
-          <Chip className="float-b absolute right-0 top-16 hidden md:block">↺ Restored 12 items to where they were</Chip>
-          <Chip className="float-c absolute bottom-10 left-6 hidden md:block">Documents · always protected</Chip>
-          <Chip className="float-a absolute bottom-2 right-8 hidden md:block">npm cache · 1.2 GB · safe to clean</Chip>
-          <span className="sr-only">PC Intelligence keeps everything it cleans in a restorable quarantine.</span>
+      {/* ── Tools strip ── */}
+      <section aria-label="Covered tools" className="border-y border-[var(--line)] bg-[var(--paper)] py-5">
+        <div className="marquee">
+          <div className="marquee-track">
+            {[...AGENTS, ...DEV_TOOLS, "Chrome", "Edge", "Firefox", "Windows temp", ...AGENTS, ...DEV_TOOLS, "Chrome", "Edge", "Firefox", "Windows temp"].map((t, i) => (
+              <span key={i} aria-hidden={i >= AGENTS.length + DEV_TOOLS.length + 4} className="whitespace-nowrap rounded-full border border-[var(--line)] bg-white px-4 py-2 text-[14px]">{t}</span>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ── Statement ── */}
       <section className="mx-auto max-w-6xl px-6 pt-28">
-        <h2 className="title max-w-4xl text-[40px] md:text-[60px]">See what fills your PC, understand it, and clean it without the fear of deleting the wrong thing.</h2>
+        <h2 data-words className="title max-w-4xl text-[40px] md:text-[60px]">See what fills your PC, understand it, and clean it without the fear of deleting the wrong thing.</h2>
       </section>
 
       {/* ── Product tour ── */}
       <section id="tour" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-28">
-        <h2 className="title text-[44px] md:text-[72px]">Product tour</h2>
+        <h2 data-words className="title text-[44px] md:text-[72px]">Product tour</h2>
         <div className="mt-14"><ProductTour /></div>
       </section>
 
       {/* ── Why ── */}
       <section className="mx-auto max-w-6xl px-6 pt-36">
-        <h2 className="title text-center text-[44px] md:text-[72px]">Why PC Intelligence?</h2>
+        <h2 data-words className="title text-center text-[44px] md:text-[72px]">Why PC Intelligence?</h2>
 
         <div className="mt-20 grid items-center gap-12 md:grid-cols-2">
           <div>
@@ -151,7 +140,7 @@ export default function PcIntelligencePage() {
         </div>
 
         <div className="mt-28 grid items-center gap-12 md:grid-cols-2">
-          <div className="card order-2 p-6 md:order-1">
+          <div data-reveal className="card order-2 p-6 md:order-1">
             <p className="text-[13px] text-[var(--muted)]">Recommended · safe to clean</p>
             <p className="mt-2 text-[18px]">Your temporary files</p>
             <p className="mt-1 font-mono text-[13px] text-[var(--muted)]">%LOCALAPPDATA%\Temp · 42.9 MB</p>
@@ -166,7 +155,7 @@ export default function PcIntelligencePage() {
           </div>
         </div>
 
-        <div className="panel-dark mt-28 grid items-center gap-12 p-8 md:grid-cols-2 md:p-14">
+        <div data-reveal className="panel-dark mt-28 grid items-center gap-12 p-8 md:grid-cols-2 md:p-14">
           <div className="flex flex-wrap gap-2">
             {[...AGENTS, ...DEV_TOOLS].map((t) => (
               <span key={t} className="rounded-full bg-white/10 px-3 py-1.5 text-[13.5px] text-[#f3efe8]">{t}</span>
@@ -197,7 +186,7 @@ export default function PcIntelligencePage() {
 
       {/* ── How cleanup works (a real sequence) ── */}
       <section className="mx-auto max-w-6xl px-6 pt-36">
-        <h2 className="title text-[44px] md:text-[64px]">How cleanup works</h2>
+        <h2 data-words className="title text-[44px] md:text-[64px]">How cleanup works</h2>
         <ol className="mt-12 grid gap-8 md:grid-cols-4">
           {[
             ["Search", "Looks in known temporary, cache and download folders. Searching changes nothing."],
@@ -205,7 +194,7 @@ export default function PcIntelligencePage() {
             ["Move", "Each item is checked again, then moved to the quarantine. Anything in use is skipped."],
             ["Restore or free", "Put anything back, or delete it permanently to free the space."],
           ].map(([h, p], i) => (
-            <li key={h} className="border-t border-[var(--ink)] pt-4">
+            <li key={h} data-reveal className="border-t border-[var(--ink)] pt-4">
               <p className="text-[13px] text-[var(--muted)]">Step {i + 1}</p>
               <h3 className="mt-1 text-[22px] tracking-tight">{h}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{p}</p>
@@ -216,8 +205,8 @@ export default function PcIntelligencePage() {
 
       {/* ── Compared ── */}
       <section className="mx-auto max-w-6xl px-6 pt-36">
-        <h2 className="title text-[44px] md:text-[64px]">Compared with Windows' built-in tools</h2>
-        <div className="card mt-10 overflow-x-auto">
+        <h2 data-words className="title text-[44px] md:text-[64px]">Compared with Windows' built-in tools</h2>
+        <div data-reveal className="card mt-10 overflow-x-auto">
           <table className="w-full min-w-[560px] text-[15px]">
             <thead className="text-left">
               <tr className="border-b border-[var(--line)]"><th className="p-4 font-normal text-[var(--muted)]">What you get</th><th className="p-4 font-medium">PC Intelligence</th><th className="p-4 font-normal text-[var(--muted)]">Disk Cleanup / Storage Sense</th></tr>
@@ -241,13 +230,13 @@ export default function PcIntelligencePage() {
       {/* ── Guides ── */}
       <section className="mx-auto max-w-6xl px-6 pt-36">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="title text-[44px] md:text-[64px]">Guides</h2>
+          <h2 data-words className="title text-[44px] md:text-[64px]">Guides</h2>
           <Link href="/pc-intelligence/guides" className="btn-ghost">All guides →</Link>
         </div>
         <p className="lede mt-4 max-w-2xl">Free up space on Windows safely — the exact folders and commands, whether or not you use PC Intelligence.</p>
         <ul className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {GUIDES.map((g) => (
-            <li key={g.slug}>
+            <li key={g.slug} data-reveal>
               <Link href={`/pc-intelligence/guides/${g.slug}`} className="card block h-full p-5 transition-shadow hover:shadow-[0_14px_40px_rgba(22,22,20,0.08)]">
                 <span className="text-[12.5px] text-[var(--muted)]">{g.tool}</span>
                 <span className="mt-1 block text-[16px] leading-snug">{g.title}</span>
@@ -259,8 +248,8 @@ export default function PcIntelligencePage() {
 
       {/* ── FAQ ── */}
       <section id="faq" className="mx-auto max-w-4xl scroll-mt-24 px-6 pt-36">
-        <h2 className="title text-[44px] md:text-[64px]">Frequently asked questions</h2>
-        <div className="mt-10"><Faq faqs={FAQS} /></div>
+        <h2 data-words className="title text-[44px] md:text-[64px]">Frequently asked questions</h2>
+        <div data-reveal className="mt-10"><Faq faqs={FAQS} /></div>
       </section>
 
       {/* ── CTA ── */}

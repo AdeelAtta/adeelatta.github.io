@@ -53,3 +53,17 @@ Inside `.pci`, the site's own variables (`--bg-primary`, `--text-primary`, `--bo
 - **Rounded corners:** 999 px pills, 20 px cards, 28 px dark panel.
 - **No numbered markers:** the sections are not a sequence. "How cleanup works" is the one exception, because it is a real process.
 - **Quality floor:** visible focus rings, works on mobile, `prefers-reduced-motion` respected.
+
+## Motion (GSAP 3: ScrollTrigger, SplitText)
+
+Concepts adapted from ironflow.pro ("scroll to forge", stacked cards, big reveals) and translated to PC Intelligence's own story:
+
+- **Scroll to clean (hero, pinned):**
+  - **What moves:** example clutter chips (temp files, Chrome cache, npm cache …) fly into the quarantine orb as you scroll. The "In the quarantine" counter climbs and the orb swells.
+  - **What stays:** the protected chips (Documents, Passwords) do not move; they gain an outline instead.
+  - **Ending:** a "Restore anything" chip appears.
+  - **Labelling:** the scene is marked "example".
+- **Headline intro:** words rise out of a mask (SplitText). Amber sparks drift up from the orb.
+- **Stacked product tour:** each page sits on a sticky card in a browser frame and slides over the previous one, which recedes slightly (scale 0.94). Screenshots parallax gently. Applies from tablet width up.
+- **Section titles** reveal word by word (`data-words`). Blocks fade up once (`data-reveal`). The tool strip is a CSS marquee that pauses on hover.
+- **Reduced motion** (`gsap.matchMedia`): nothing is pinned or animated, and the hero shows its end state (items in the quarantine, restore chip visible).
